@@ -1,0 +1,110 @@
+/* Base */
+:root {
+  --app-bg: #0d1117;
+  --app-surface: #161b22;
+  --app-muted: #8b949e;
+  --app-primary: #6ea8fe;
+  --app-accent: #20c997;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(110,168,254,0.15), transparent),
+              radial-gradient(1000px 600px at 100% 0%, rgba(32,201,151,0.12), transparent),
+              var(--app-bg);
+  color: #e6edf3;
+}
+
+/* Navbar */
+.app-navbar {
+  background: linear-gradient(90deg, #0f172a, #111827);
+}
+.app-navbar .navbar-brand { color: #e6edf3; }
+.app-navbar .nav-link { color: #cbd5e1; }
+.app-navbar .nav-link.active, .app-navbar .nav-link:hover { color: #ffffff; }
+
+/* Cards */
+.card { background-color: var(--app-surface); color: #e6edf3; }
+.card .card-title { font-weight: 700; }
+
+.gradient-card {
+  background: linear-gradient(135deg, rgba(110,168,254,0.25), rgba(32,201,151,0.25));
+  border: 1px solid rgba(110,168,254,0.25);
+}
+
+/* Tables */
+.table { color: #e6edf3; }
+.table thead th { color: #9fb0c2; border-color: #263041; }
+.table tbody td { border-color: #263041; }
+.table .badge { font-weight: 600; }
+
+/* Forms */
+.form-control, .form-select {
+  background-color: #0b1220;
+  color: #e6edf3;
+  border-color: #233049;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 .25rem rgba(110,168,254,0.15);
+}
+.form-check-input:checked { background-color: var(--app-primary); border-color: var(--app-primary); }
+
+.btn-primary {
+  background-image: linear-gradient(180deg, #74b0ff, #5f9ef3);
+  border: 0;
+}
+.btn-outline-secondary { border-color: #334155; color: #cbd5e1; }
+.btn-outline-secondary:hover { background: #1f2937; color: #fff; }
+
+/* Page switching */
+.app-page { animation: fade .2s ease-in; }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+/* Chips for days */
+.day-chip {
+  padding: .35rem .6rem;
+  border: 1px solid #334155;
+  border-radius: .5rem;
+  cursor: pointer;
+  color: #cbd5e1;
+  user-select: none;
+}
+.day-chip.active {
+  background: rgba(110,168,254,0.15);
+  border-color: var(--app-primary);
+  color: #ffffff;
+}
+
+/* Utilities */
+.badge-soft { background: rgba(234,179,8,0.15); color: #facc15; }
+.badge-strict { background: rgba(239,68,68,0.15); color: #f87171; }
+.badge-time { background: rgba(59,130,246,0.15); color: #93c5fd; }
+
+/* Status */
+.bg-success-subtle { background: rgba(34,197,94,0.15) !important; }
+.text-success { color: #22c55e !important; }
+.bg-danger-subtle { background: rgba(239,68,68,0.15) !important; }
+.text-danger { color: #ef4444 !important; }
+
+/* Footer tip */
+.small { color: var(--app-muted) !important; }
+
+/* Typography overrides */
+/* Improve visibility of muted titles on dark backgrounds */
+.text-muted { color: #9fb0c2 !important; }
+
+/* Modal (Edit Website) readability */
+.modal-content { background-color: var(--app-surface); color: #e6edf3; }
+.modal-header { border-color: #263041; }
+.modal-footer { border-color: #263041; }
+.modal-title { color: #e6edf3; font-weight: 700; }
+.modal-body .form-label { color: #e6edf3; }
+.modal-body .form-check-label { color: #e6edf3; }
+.modal-body .form-text, .modal-body .text-muted { color: #9fb0c2 !important; }
+.modal-content .btn-close { filter: invert(1) grayscale(1); opacity: .8; }
+.modal-content .btn-close:hover { opacity: 1; }

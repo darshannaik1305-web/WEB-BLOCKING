@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website Blocker Dashboard</title>
+    <meta name="description" content="Local Website Blocker UI" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark app-navbar shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+          <i class="bi bi-shield-lock me-2"></i> Website Blocker
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" data-page="dashboard" href="#">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" data-page="manage" href="#">Manage</a></li>
+            <li class="nav-item"><a class="nav-link" data-page="logs" href="#">Logs</a></li>
+            <li class="nav-item"><a class="nav-link" data-page="about" href="#">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <!-- Alerts -->
+      <div id="alertContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1080"></div>
+
+      <!-- Dashboard Page -->
+      <section id="page-dashboard" class="app-page">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm gradient-card">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <h5 class="card-title mb-1">Blocking Status</h5>
+                    <p class="text-white-50 mb-3">Toggle to enable or disable blocking.</p>
+                  </div>
+                  <i class="bi bi-broadcast-pin display-6 text-white"></i>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center gap-2">
+                    <span id="statusBadge" class="badge rounded-pill px-3 py-2 bg-success-subtle text-success fw-semibold">ON</span>
+                  </div>
+                  <div class="form-check form-switch form-switch-lg">
+                    <input class="form-check-input" type="checkbox" role="switch" id="toggleBlocking" checked>
+                    <label class="form-check-label text-white" for="toggleBlocking">Enable</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <div class="row g-4 h-100">
+              <div class="col-12 col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-muted">Blocked Websites</span>
+                      <i class="bi bi-lock"></i>
+                    </div>
+                    <h3 class="mt-2 mb-0" id="statBlockedCount">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-muted">Scheduled Rules</span>
+                      <i class="bi bi-calendar-week"></i>
+                    </div>
+                    <h3 class="mt-2 mb-0" id="statScheduledCount">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-muted">Log Entries</span>
+                      <i class="bi bi-activity"></i>
+                    </div>
+                    <h3 class="mt-2 mb-0" id="statLogsCount">0</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-4 border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title mb-3">Quick Add</h5>
+            <form id="quickAddForm" class="row gy-3 gx-3 align-items-end">
+              <div class="col-12 col-md-5">
+                <label for="qaUrl" class="form-label">Website URL</label>
+                <input type="text" id="qaUrl" class="form-control" placeholder="e.g., facebook.com" required />
+              </div>
+              <div class="col-12 col-md-3">
+                <label for="qaCategory" class="form-label">Category</label>
+                <select id="qaCategory" class="form-select">
+                  <option>Social Media</option>
+                  <option>Gaming</option>
+                  <option>Adult</option>
+                  <option>Shopping</option>
+                  <option>Custom</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-2">
+                <label for="qaMode" class="form-label">Mode</label>
+                <select id="qaMode" class="form-select">
+                  <option>Strict</option>
+                  <option>Soft</option>
+                  <option>Time-limited</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-2 d-grid">
+                <button class="btn btn-primary" type="submit"><i class="bi bi-plus-lg me-1"></i>Add Website</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manage Page -->
+      <section id="page-manage" class="app-page d-none">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Add Website</h5>
+                <form id="addForm" class="row gy-3">
+                  <div class="col-12">
+                    <label class="form-label" for="url">Website URL</label>
+                    <input type="text" id="url" class="form-control" placeholder="e.g., instagram.com or https://twitter.com" required />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="category">Category</label>
+                    <select id="category" class="form-select">
+                      <option>Social Media</option>
+                      <option>Gaming</option>
+                      <option>Adult</option>
+                      <option>Shopping</option>
+                      <option>Custom</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="mode">Blocking Mode</label>
+                    <select id="mode" class="form-select">
+                      <option>Strict</option>
+                      <option>Soft</option>
+                      <option>Time-limited</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="scheduleEnabled">
+                      <label class="form-check-label" for="scheduleEnabled">Enable Schedule</label>
+                    </div>
+                  </div>
+
+                  <div id="scheduleFields" class="row gx-3 gy-3 d-none">
+                    <div class="col-6">
+                      <label class="form-label" for="startTime">Start</label>
+                      <input type="time" id="startTime" class="form-control" value="09:00" />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label" for="endTime">End</label>
+                      <input type="time" id="endTime" class="form-control" value="17:00" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Days</label>
+                      <div class="d-flex flex-wrap gap-2" id="daysContainer"></div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add</button>
+                    <button type="reset" id="btnClearAdd" class="btn btn-outline-secondary"><i class="bi bi-eraser me-1"></i>Clear</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h5 class="card-title mb-0">Block List</h5>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" id="btnExport"><i class="bi bi-box-arrow-up me-1"></i>Export</button>
+                    <label class="btn btn-outline-secondary btn-sm mb-0" for="fileImport"><i class="bi bi-box-arrow-in-down me-1"></i>Import</label>
+                    <input type="file" id="fileImport" accept="application/json,.json" hidden />
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table align-middle" id="blockTable">
+                    <thead>
+                      <tr>
+                        <th>Website</th>
+                        <th>Category</th>
+                        <th>Mode</th>
+                        <th>Status</th>
+                        <th style="width: 110px;">Options</th>
+                      </tr>
+                    </thead>
+                    <tbody id="blockTbody">
+                      <!-- rows injected -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="text-muted small mt-auto">Tip: Click edit to update schedule or mode.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs Page -->
+      <section id="page-logs" class="app-page d-none">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h5 class="card-title mb-0">Logs</h5>
+              <button class="btn btn-outline-danger btn-sm" id="btnClearLogs"><i class="bi bi-trash3 me-1"></i>Clear Logs</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Website</th>
+                    <th>Action</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Page -->
+      <section id="page-about" class="app-page d-none">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">About</h5>
+            <p class="mb-2">This UI demonstrates a Website Blocker management console. It manages data locally in your browser using localStorage. To actually block websites, connect this UI to one of these backends:</p>
+            <ul>
+              <li><strong>Hosts File Redirect</strong> – A small local service to update your system hosts file mapping blocked domains to 127.0.0.1.</li>
+              <li><strong>Local Proxy</strong> – A proxy server filtering HTTP/HTTPS requests based on this block list.</li>
+            </ul>
+            <p class="mb-0">All features like categories, schedules, modes and logs are ready to be consumed by a backend.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Website</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editForm" class="row gy-3">
+              <input type="hidden" id="editId" />
+              <div class="col-12">
+                <label class="form-label" for="editUrl">Website URL</label>
+                <input type="text" id="editUrl" class="form-control" required />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="editCategory">Category</label>
+                <select id="editCategory" class="form-select">
+                  <option>Social Media</option>
+                  <option>Gaming</option>
+                  <option>Adult</option>
+                  <option>Shopping</option>
+                  <option>Custom</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="editMode">Blocking Mode</label>
+                <select id="editMode" class="form-select">
+                  <option>Strict</option>
+                  <option>Soft</option>
+                  <option>Time-limited</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="editScheduleEnabled">
+                  <label class="form-check-label" for="editScheduleEnabled">Enable Schedule</label>
+                </div>
+              </div>
+              <div id="editScheduleFields" class="row gx-3 gy-3 d-none">
+                <div class="col-6">
+                  <label class="form-label" for="editStartTime">Start</label>
+                  <input type="time" id="editStartTime" class="form-control" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="editEndTime">End</label>
+                  <input type="time" id="editEndTime" class="form-control" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Days</label>
+                  <div class="d-flex flex-wrap gap-2" id="editDaysContainer"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" id="btnSaveEdit" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

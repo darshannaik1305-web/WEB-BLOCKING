@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "rules": [
+    {
+      "id": "un78ozg6p3lmi9178lb",
+      "url": "extend.tv",
+      "category": "System",
+      "mode": "Strict",
+      "schedule": {
+        "enabled": false,
+        "start": "09:00",
+        "end": "17:00",
+        "days": []
+      },
+      "createdAt": "2025-11-21T15:45:05.087Z"
+    },
+    {
+      "id": "5b1vo47w165mi90l7zj",
+      "url": "facebook.com",
+      "category": "Social Media",
+      "mode": "Strict",
+      "schedule": {
+        "enabled": false,
+        "start": "09:00",
+        "end": "17:00",
+        "days": []
+      },
+      "createdAt": "2025-11-21T15:27:57.871Z"
+    }
+  ]
+}
